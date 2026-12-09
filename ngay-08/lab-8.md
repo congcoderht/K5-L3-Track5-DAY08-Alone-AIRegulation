@@ -1,11 +1,28 @@
-# Lab 8: ghi chép của nhóm
+# Lab 8 · Ghi chép bài làm cá nhân
 
-**Nhóm:** …   **Thành viên có mặt:** …
+**Học viên** `@congcoderht` · L3 Track 5 · Ngày 08
 
 ## Ba câu hỏi
-1. Hệ thống nào hai luật xếp khác nhau nhiều nhất? Vì sao hai luật khác nhau ở chỗ đó? …
-2. CaseCo đóng vai gì với FaceCheck và Robotaxi, và điều đó đổi nghĩa vụ của CaseCo thế nào? …
-3. Nếu chỉ được làm một nghĩa vụ trước 2/12/2027 cho DriverFast, nhóm chọn nghĩa vụ nào, vì sao? …
+1. Trong các hệ thống thực sự có hoạt động ở cả hai thị trường, DriverFast (U01) là ví dụ rõ nhất. EU xếp `CAO` vì sàng lọc và đánh giá ứng viên thuộc Phụ lục III điểm 4(a). Việt Nam xếp `THAP` vì danh mục QĐ 33/2026 chưa liệt kê tuyển dụng tư nhân và điểm dùng để hỗ trợ đội tuyển dụng nội bộ. Báo cáo tự động cũng đánh dấu U05 có độ lệch lớn hơn về mã. U05 chỉ dự kiến ở Ba Lan nên cột Việt Nam là đối chiếu giả định theo mẫu bài.
+2. CaseCo là **bên triển khai** của FaceCheck (U04) và Robotaxi (U09) vì mua hệ thống rồi dùng trong vận hành. Với FaceCheck, đối chiếu 1:1 để xác minh danh tính nằm ngoài mục nhận dạng sinh trắc từ xa tại Phụ lục III điểm 1(a). CaseCo cần giải quyết căn cứ xử lý sinh trắc và có phương án xác minh thủ công. Robotaxi là rủi ro cao tại Việt Nam. CaseCo bố trí người giám sát và có quyền can thiệp, chuẩn bị quy trình báo cáo sự cố và xác minh hồ sơ đánh giá sự phù hợp do nhà cung cấp thực hiện.
+3. Nếu phải ưu tiên một đầu việc cho DriverFast trong giai đoạn chuẩn bị, chọn **quản trị dữ liệu theo Điều 10** (`EU-DG`). Rà nguồn và thiên lệch của nhãn tuyển dụng lịch sử, kiểm tra tính đại diện của bộ dữ liệu đánh giá và lưu kết quả kiểm định theo nhóm. Đây là bằng chứng để biết mô hình có tái tạo bất lợi với ứng viên hay không trước khi hoàn tất đánh giá sự phù hợp. Mốc áp dụng Phụ lục III là 02/12/2027, có điều khoản chuyển tiếp cho phiên bản đã đưa ra thị trường hoặc sử dụng trước mốc đó theo Điều 111(2).
 
-## Câu hỏi nhóm mang sang Ngày 9
-- Ai trong CaseCo nên được quyền phê duyệt đưa một hệ thống rủi ro cao vào sử dụng? …
+## Câu hỏi mang sang Ngày 9
+
+Ai được phê duyệt đưa một hệ thống rủi ro cao vào sử dụng? Đề xuất Tổng giám đốc ra quyết định phát hành sau khi chủ hệ thống nghiệp vụ ký xác nhận kiểm soát và Trưởng phòng Pháp chế xác nhận vai, thị trường, hồ sơ và hạn áp dụng. Với DriverFast, Trưởng phòng Tuyển dụng chịu trách nhiệm trình kết quả kiểm định và phương án xét thủ công. DPO rà dữ liệu cá nhân và nhóm độc lập rà bằng chứng kiểm định.
+
+## Giả định và kiểm tra
+
+- **U01.** `CA_HAI` là vai tổng thể. CaseCo triển khai nội bộ ở Việt Nam và cung cấp cho hãng taxi Berlin. Hãng taxi là bên triển khai ở EU theo giả định đầu ra của bản nội bộ chỉ dùng tại Việt Nam. Cảnh báo thiếu `EU-D-USE` và `EU-D-HO` xuất hiện vì script dùng chung một vai cho cả hai cột luật. Hai nghĩa vụ Điều 26 đó thuộc hãng taxi trong tình huống này và được xử lý tại cột điều kiện.
+- **S1.** Chu trình so sánh yêu cầu chọn ba nghĩa vụ ưu tiên mỗi luật. Kiểm tra riêng `kiem_so_sanh.py` còn nhắc `EU-RM`, `EU-DG`, `EU-TD`, `EU-HO`, `EU-D-USE` và `VN-HS`. Đây là các nghĩa vụ cần đưa vào kế hoạch đầy đủ. S2 liệt kê hai mã thực sự phù hợp mỗi luật. S3 có tự phân loại và tiêu chuẩn tự nguyện ở Việt Nam, cùng ô nghĩa vụ EU để trống theo bậc tối thiểu.
+- **S1 và U08.** Các thẻ không nêu giá trị khoản vay. Xếp `CAO` có điều kiện với giả định có xử lý khoản cấp tín dụng từ 50 triệu đồng, quyết định được dùng trực tiếp và không có phê duyệt tín dụng độc lập. Nếu giả định sai thì phân loại lại theo Điều 9 và NĐ 142/2026. [QĐ 33/2026, mục IV.2](https://vanban.chinhphu.vn/?docid=218658&pageid=27160) · [TT 53/2026/TT-NHNN, Điều 4(2)(b)](https://vanban.chinhphu.vn/?docid=219813&pageid=27160&typegroupid=6)
+- **U02 và U06.** Mức EU dựa trên giả định hợp đồng của tài xế tại Ba Lan thuộc quan hệ công việc theo Phụ lục III điểm 4(b). Ma trận giữ mức của thiết kế trong thẻ. Quy trình sửa phải được đánh giá lại trước khi vận hành. [Hai ca biên và câu hỏi Pháp chế](tranh-luan.md)
+- **U07.** Thẻ Lab 8 mô tả giá động bằng học máy. Hệ thống A02 trong danh mục Ngày 7 dùng ngưỡng và hệ số cố định. Bảng capstone loại A02 theo cột `la_ai = KHONG`.
+- **U10.** Bậc EU minh bạch giả định video mô phỏng thực thể hoặc sự kiện có thật và có vẻ là lời chứng thực thật. Pháp chế xác minh hai yếu tố của Điều 3(60) trước khi chốt nghĩa vụ Điều 50(4). Nếu video hoàn toàn hư cấu và nằm ngoài định nghĩa đó, `EU-T50-4` không phát sinh. CaseCo vẫn công bố nguồn gốc AI trong bài làm. Đánh dấu kỹ thuật cho bản video thuộc trách nhiệm của nhà cung cấp công cụ khi áp dụng, còn CaseCo thực hiện công bố và gắn nhãn hiển thị theo điều kiện tại Việt Nam. [EU AI Act, Điều 3 và Điều 50](https://eur-lex.europa.eu/eli/reg/2024/1689/2026-07-27/eng/pdf) · [NĐ 142/2026, Điều 17–18](https://vanban.chinhphu.vn/?docid=218029&pageid=27160)
+- **U08 và U09.** Yêu cầu nội bộ là kiểm chứng hồ sơ trước khi triển khai hoặc mở rộng. Khi thẻ thiếu ngày vận hành đầu tiên, tra Điều 4 QĐ 33/2026 để xác định chuyển tiếp. Hệ thống vận hành trước 15/08/2026 thuộc lĩnh vực tài chính phải hoàn thành trước 01/09/2027, lĩnh vực còn lại trước 01/03/2027. Hệ thống đưa vào hoạt động trong sáu tháng kể từ ngày quyết định có hiệu lực phải hoàn thành trước 01/03/2027. [QĐ 33/2026, Điều 4](https://vanban.chinhphu.vn/?docid=218658&pageid=27160)
+
+## Nguồn đối chiếu
+
+- EU AI Act theo bản hợp nhất ngày 27/07/2026. Điều 2, 5 và 6 dùng để soát phạm vi, hành vi cấm và cách phân loại. Phụ lục III dùng để đối chiếu mục đích. Điều 9–17, 22, 26–27, 43, 49–50 và 72–73 dùng để đối chiếu mã nghĩa vụ. Điều 111 và 113 xác định việc chuyển tiếp và các mốc của Digital Omnibus. [Tóm tắt Lab 8](../du-lieu/eu-ai-act-tom-tat.md) · [Bản hợp nhất EU](https://eur-lex.europa.eu/eli/reg/2024/1689/2026-07-27/eng/pdf) · [Digital Omnibus 2026/1744](https://eur-lex.europa.eu/eli/reg/2026/1744/oj/eng/pdf)
+- Luật Trí tuệ nhân tạo Việt Nam 134/2025/QH15, Điều 7 và 9–14, quy định về hành vi cấm, phân loại, thông báo, minh bạch, sự cố và nghĩa vụ rủi ro cao. NĐ 142/2026 chi tiết hóa tiêu chí, hồ sơ, quy trình thông báo và trách nhiệm theo vai. QĐ 33/2026 xác định danh mục rủi ro cao. [Tóm tắt Lab 8](../du-lieu/luat-ai-vn-tom-tat.md) · [Luật 134/2025](https://vanban.chinhphu.vn/?docid=216334&pageid=27160&typegroupid=3) · [NĐ 142/2026](https://vanban.chinhphu.vn/?docid=218029&pageid=27160) · [QĐ 33/2026](https://vanban.chinhphu.vn/?docid=218658&pageid=27160)
+- NIST AI RMF 1.0 phân hoạt động theo Govern, Map, Measure, Manage. ISO/IEC 42001 đặt yêu cầu đối với hệ thống quản lý AI. ISO/IEC 23894 hướng dẫn quản lý rủi ro AI. ISO/IEC 42005 hướng dẫn đánh giá tác động hệ thống AI. [NIST AI 100-1](https://doi.org/10.6028/NIST.AI.100-1) · [Danh mục tiêu chuẩn AI của ISO](https://www.iso.org/committee/6794475/x/catalogue/)
